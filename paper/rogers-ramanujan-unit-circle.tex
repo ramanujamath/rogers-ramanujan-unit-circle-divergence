@@ -1,0 +1,776 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\e}{\mathbf e}
+\newcommand{\Li}{\operatorname{Li}_2}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\T}{\mathsf T}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+
+\title[The Rogers--Ramanujan continued fraction on the unit circle]{The Rogers--Ramanujan continued fraction\\ on the unit circle}
+\author{}
+\subjclass[2020]{Primary 11A55, 40A15; Secondary 33D70, 39A13, 37C60}
+\keywords{Rogers--Ramanujan continued fraction, convergence of continued fractions, quantum dilogarithm, $q$-difference equations, renormalization}
+
+\begin{document}
+\begin{abstract}
+In 1917 Schur determined where the Rogers--Ramanujan continued fraction converges among the roots of unity. We prove that it diverges at every point of the unit circle that is not a root of unity, both in the classical sense and in the general sense of Jacobsen. Bowman and McLaughlin had conjectured divergence at almost every point. The proof rests on a stronger statement. If $q=e^{2\pi i\alpha}$ with $\alpha$ irrational, then the matrix products that generate the continued fraction are bounded, by an absolute constant, along the denominators of the convergents of $\alpha$. We obtain this bound from an exact relation between the products for $\alpha$ and for $1/\alpha$, in which a certain $2\times2$ matrix built from the quantum dilogarithm turns out to be unitary.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Let
+\begin{equation}\label{K}
+K(q)=1+\cfrac{q}{1+\cfrac{q^2}{1+\cfrac{q^3}{1+\cdots}}}\,.
+\end{equation}
+The Rogers--Ramanujan continued fraction is $R(q)=q^{1/5}/K(q)$. It converges when $\abs q<1$, and there Rogers and Ramanujan expressed it as a quotient of infinite products. When $\abs q>1$ it diverges, because its even and odd convergents tend to different limits; see \cite{BM} and the references given there. The survey of Berndt and Reb\'ak \cite{BR} describes its history and many of its properties.
+
+On the circle $\abs q=1$ the situation is more delicate. Schur \cite{Schur} settled the case of roots of unity. If $q$ is a primitive $m$-th root of unity, then $K(q)$ converges when $5\nmid m$ and diverges when $5\mid m$. For the remaining points of the circle the first result came much later. Bowman and McLaughlin \cite{BM} proved that $K(e^{2\pi it})$ diverges if infinitely many partial quotients of $t$ are extremely large compared with the preceding denominators. Such $t$ form an uncountable set of measure zero. They also found an uncountable set of points at which $K$ diverges in the general sense, and they conjectured that $K$ diverges almost everywhere on the unit circle. Divergence in the general sense is studied further in \cite{BM2}. Ciolan and Neiss \cite{CN} enlarged the first set, but it still has measure zero.
+
+We prove that there are no exceptions at all.
+
+\begin{theorem}\label{main}
+Suppose that $\abs q=1$ and that $q$ is not a root of unity. Then $K(q)$ diverges. More precisely, its convergents have no limit in the Riemann sphere, and $K(q)$ does not converge in the general sense.
+\end{theorem}
+
+General convergence, a notion introduced by Jacobsen \cite{Jacobsen}, is weaker than classical convergence. We recall the definition in Section \ref{reduction}.
+
+In terms of $R(q)=q^{1/5}/K(q)$ the statement is the same, since $q^{1/5}$ is a fixed nonzero number for each choice of the root. Together with Schur's theorem, Theorem \ref{main} gives the complete answer on the unit circle.
+
+\begin{corollary}\label{complete}
+Let $\abs q=1$. The continued fraction $K(q)$ converges if and only if $q$ is a primitive $m$-th root of unity for some $m$ that is not divisible by $5$.
+\end{corollary}
+
+Bowman and McLaughlin also showed that $K(q)$ converges in the general sense at every root of unity \cite{BM}. So for $\abs q=1$ general convergence takes place exactly at the roots of unity.
+
+\subsection{The bound behind the theorem}
+Write $\e(x)=e^{2\pi ix}$ for $x\in\C$, and put
+\[
+M(z)=\begin{pmatrix}1&z\\1&0\end{pmatrix},\qquad
+C_n(\alpha)=M(\e(\alpha))\,M(\e(2\alpha))\cdots M(\e(n\alpha)),\qquad C_0(\alpha)=I .
+\]
+The two columns of $C_n(\alpha)$ contain the numerators and denominators of the convergents of $K(\e(\alpha))$ with the indices $n-1$ and $n-2$, the second column with an additional factor of modulus $1$; see \eqref{Cn}. The determinant of $C_n(\alpha)$ has modulus $1$. If the convergents had a limit, then $\norm{C_n(\alpha)}$ would have to tend to infinity. Here and below, $\norm\cdot$ is the operator norm that comes from the Euclidean norm on $\C^2$. So Theorem \ref{main} follows once we find a sequence of $n$ along which the norm stays bounded.
+
+\begin{theorem}\label{bounded}
+There is an absolute constant $B$ with the following property. Let $\alpha\in(0,1)$ be irrational, and let $q_0=1,q_1,q_2,\dots$ be the denominators of its convergents. Then $\norm{C_{q_k}(\alpha)}\le B$ for every $k\ge0$.
+\end{theorem}
+
+It may help to compare this with what happens between the indices $q_k$. If the partial quotient $a_{k+1}$ is large, then $\norm{C_n(\alpha)}$ becomes very large for some $n$ between $q_k$ and $q_{k+1}$, roughly exponentially large in $a_{k+1}$. Theorem \ref{bounded} says that it always comes back to a bounded size at $n=q_{k+1}$. Section \ref{numerics} contains some numerical examples. For $\alpha=\pi-3$ the norm rises above $10^{22}$ between $n=113$ and $n=33102$, and at $n=33102$ it is $1.594\ldots$.
+
+This also explains why a direct comparison of $\alpha$ with $p_k/q_k$ is not enough. The obvious estimate for the difference between $C_n(\alpha)$ and $C_n(p_k/q_k)$ involves a factor that grows exponentially with $n$, and so it is useful only if $\alpha$ is extremely well approximated by rationals. This is the source of the conditions in \cite{BM} and \cite{CN}.
+
+\subsection{Idea of the proof}
+The continued fraction algorithm for $\alpha$ replaces $\alpha$ by the fractional part of $1/\alpha$. We show that the products $C_n$ follow this step exactly. The tool is an entire function $F=F_\alpha$ that satisfies two equations at once,
+\[
+F(x)=F(x+\alpha)+\e(x+\alpha)F(x+2\alpha),\qquad
+F(x)=F(x+1)+\e\Bigl(\frac{x+1}\alpha\Bigr)F(x+2).
+\]
+The first equation, read along the points $x=n\alpha$, is the recurrence behind $C_n(\alpha)$. The second, read along the integers, is the recurrence behind $C_m(1/\alpha)$. Comparing them, we find in Proposition \ref{renorm} that
+\begin{equation}\label{outline}
+\norm{C_n(\alpha)}\le\norm{C_m(1/\alpha)}\cdot\alpha^{-1/2}\norm{\Psi_\alpha(n\alpha-m)},
+\qquad
+\Psi_\alpha(x)=\begin{pmatrix}F(x)&F(x+1)\\F(x+\alpha)&F(x+\alpha+1)\end{pmatrix}.
+\end{equation}
+Since $C_m(1/\alpha)$ depends only on the fractional part of $1/\alpha$, we can iterate this. With $n=q_k$ and $m=p_k$ the argument $n\alpha-m$ is very small. The main point of the paper is that the matrix $\alpha^{-1/2}\Psi_\alpha(0)$ is \emph{unitary} (Corollary \ref{unitary}). So a step of the iteration would cost nothing if the argument were exactly zero. The true cost of all the steps together is bounded, because the arguments decrease geometrically.
+
+Unitarity comes from a reflection symmetry that relates $F(1+\alpha-x)$ to the complex conjugate of $F(x)$. The symmetry holds because the Fourier transform of the quantum dilogarithm is again, up to a Gaussian factor, a quantum dilogarithm.
+
+\subsection{Related work}
+The function $F$ is an integral of Faddeev's quantum dilogarithm \cite{Faddeev,FKV}. The appearance of two dual equations, with $\alpha$ and $1/\alpha$ interchanged, is the well-known duality of that function.
+
+There is also a connection with spectral theory. Choose numbers $g_n$ of modulus $1$ with $g_n/g_{n-1}=i\,\e(-\frac{(2n-1)\alpha}4)$, and write $F(n\alpha)=g_nu_n$. Then the first equation becomes
+\[
+u_{n+1}+u_{n-1}=i\,\e\bigl(-\tfrac{(2n-1)\alpha}4\bigr)\,u_n .
+\]
+This is the zero-energy equation of the non-self-adjoint operator with potential $\lambda\e(\cdot)$ studied by Sarnak \cite{Sarnak}, with the frequency $\alpha/2$ and a coupling constant of modulus $1$. Fedotov \cite{Fedotov} studied the corresponding equation $\psi(z+h)+\psi(z-h)+e^{-2\pi iz}\psi(z)=2\cos(2\pi p)\psi(z)$ on the complex plane. For its entire solutions of minimal growth he gave an integral representation, and he showed that they satisfy a second equation of the same form, in which $h$ is replaced by $1$ and $z$, $p$ by $z/h$, $p/h$. Our equation corresponds to $h=\alpha/2$ and $p=\frac14$, and the existence of a function with two dual equations should be seen as known. Borisov and Fedotov \cite{BF1,BF2,BF3} used the renormalization method of Buslaev and Fedotov to describe the spectrum of Sarnak's operator and of a related operator on the line. What is needed here is different, namely a bound for the transfer matrices at one particular phase that is uniform in the frequency, and this is where unitarity enters.
+
+Finally, the continued fraction $1+\frac{qz}{1+}\,\frac{q^2z}{1+}\cdots$ with $\abs q=1$, as a function of $z$, was used by Lubinsky \cite{Lubinsky} to disprove the Baker--Gammel--Wills conjecture. Its convergence inside the disc $\abs z<1$ was studied by Buslaev \cite{Buslaev}. The continued fraction $K(q)$ corresponds to the boundary point $z=1$.
+
+\subsection{Organization and conventions}
+Section \ref{prelim} collects some standard facts, with references to textbooks. Section \ref{reduction} deduces Theorem \ref{main} from Theorem \ref{bounded}. Section \ref{secG} collects what we need about the quantum dilogarithm, with proofs. The function $F$ is introduced in Section \ref{secF}. Its reflection symmetry is proved in Section \ref{secsym}, and a bound that is uniform in $\alpha$ in Section \ref{secunif}. Section \ref{secren} completes the proof. Section \ref{numerics} contains numerical examples and some questions. The proof does not depend on any computation.
+
+The letter $C$ denotes a positive absolute constant, which may change from line to line, and $C_\alpha$ one that may depend on $\alpha$. We always write $c=(1+\alpha)/2$.
+
+\section{Preliminaries}\label{prelim}
+This section contains the standard facts that we use. For complex analysis and integration we refer to Rudin's book \cite{Rudin}. The theorems we need from it are Lebesgue's dominated convergence theorem (Theorem 1.34), Fubini's theorem (Theorem 8.8), the Fourier inversion theorem (Theorem 9.11), Cauchy's theorem in a convex set (Theorem 10.14), Morera's theorem (Theorem 10.17), the theorem that the zeros of a nonzero holomorphic function in a region are isolated (Theorem 10.18), Cauchy's estimates (Theorem 10.26) and the residue theorem (Theorem 10.42).
+
+Several functions below are defined by integrals $\int_\Gamma f(x,w)\,dw$ along an infinite path, where $f$ is continuous and is holomorphic in the parameter $x$. If the integrand is bounded, locally uniformly in $x$, by an integrable function of $w$, then the integral is a holomorphic function of $x$. This follows from the theorems of Fubini and Morera, and we use it without further mention.
+
+\subsection{Moving infinite paths}
+We shall often replace one infinite path by another.
+
+\begin{lemma}\label{move}
+Let $\Gamma$ and $\Gamma'$ be two paths in $\C$, each consisting of finitely many segments and half-lines and going from infinity to infinity. Let $f$ be holomorphic in a neighbourhood of the closed region between them. Suppose that outside a large disc this region consists of two parts, and that in each of them $\abs{f(w)}\le Ce^{-\epsilon\abs w}$ for some $C,\epsilon>0$. Then $\int_\Gamma f(w)\,dw=\int_{\Gamma'}f(w)\,dw$.
+\end{lemma}
+\begin{proof}
+Connect the two paths by arcs of the circle $\abs w=\rho$, one in each of the two parts of the region. By Cauchy's theorem, the integral over the resulting closed path is zero. The arcs contribute at most $4\pi\rho Ce^{-\epsilon\rho}$, which tends to $0$ as $\rho\to\infty$.
+\end{proof}
+
+We also use this lemma when one end of the two paths is the same, or when they have the same finite end point. Instead of circular arcs we may use horizontal segments. Then it is enough that the integrals of $f$ over these segments tend to zero.
+
+\subsection{Functions with two real periods}
+\begin{lemma}\label{periods}
+Let $\alpha$ be irrational, and let $f$ be an entire function with $f(x+1)=f(x)$ and $f(x+\alpha)=f(x)$ for all $x\in\C$. Then $f$ is constant.
+\end{lemma}
+\begin{proof}
+The numbers $m+n\alpha$, with integers $m,n$, are dense in $\R$. This is Kronecker's theorem in dimension one \cite[Theorem 439]{HW}. We have $f(m+n\alpha)=f(0)$ for all of them. By continuity $f$ is equal to $f(0)$ on $\R$, and therefore on $\C$, because zeros of nonzero holomorphic functions are isolated.
+\end{proof}
+
+\subsection{Matrices of size two}
+Recall that $\norm A$ denotes the operator norm. If $s_1\ge s_2$ are the singular values of $A$, then $\norm A=s_1$, and $\abs{\det A}=s_1s_2$ if $A$ is a $2\times2$ matrix \cite[Section 7.3]{HJ}. We write $A^\T$ for the transpose and $A^*$ for the conjugate transpose. All of $A$, $A^\T$ and $A^*$ have the same singular values. Hence
+\begin{equation}\label{matfacts}
+\norm{A^\T}=\norm{A^*}=\norm A,\qquad \norm{A^{-1}}=\frac1{s_2}=\frac{\norm A}{\abs{\det A}},
+\end{equation}
+where $A$ is an invertible $2\times2$ matrix in the second formula. Moreover $\norm{UAV}=\norm A$ if $U$ and $V$ are unitary. If each entry of a $2\times2$ matrix has modulus at most $m$, then its norm is at most $2m$.
+
+\subsection{Regular continued fractions}
+Let $\alpha\in(0,1)$ be irrational. Put $\alpha_0=\alpha$, and let $\alpha_{j+1}=\frac1{\alpha_j}-a_{j+1}$ with $a_{j+1}=\lfloor1/\alpha_j\rfloor$. Then $\alpha=[0;a_1,a_2,\dots]$, and all $\alpha_j$ are irrational numbers in $(0,1)$. Let $p_k/q_k=p_k(\alpha)/q_k(\alpha)$ be the convergents, so that $p_0=0$, $q_0=1$, $p_1=1$, $q_1=a_1$, and \cite[Theorem 149]{HW}
+\[
+p_k=a_kp_{k-1}+p_{k-2},\qquad q_k=a_kq_{k-1}+q_{k-2}\qquad(k\ge2).
+\]
+
+\begin{lemma}\label{cf}
+For $k\ge1$ we have
+\begin{equation}\label{cfshift}
+p_k(\alpha)=q_{k-1}(\alpha_1),\qquad q_k(\alpha)=a_1q_{k-1}(\alpha_1)+p_{k-1}(\alpha_1),
+\end{equation}
+and for $k\ge0$
+\begin{equation}\label{cfdist}
+q_k(\alpha)\,\alpha-p_k(\alpha)=(-1)^k\alpha_0\alpha_1\cdots\alpha_k .
+\end{equation}
+Moreover $\alpha_j\alpha_{j+1}<\frac12$ for all $j\ge0$.
+\end{lemma}
+\begin{proof}
+The convergent $p_k(\alpha)/q_k(\alpha)=[0;a_1,\dots,a_k]$ is equal to $1/(a_1+[0;a_2,\dots,a_k])$, and $[0;a_2,\dots,a_k]=p_{k-1}(\alpha_1)/q_{k-1}(\alpha_1)$. All these fractions are in lowest terms, with positive denominators, and this gives \eqref{cfshift}. Equation \eqref{cfdist} is clear for $k=0$. For $k\ge1$ we use \eqref{cfshift} and $\frac1\alpha=a_1+\alpha_1$ and find
+\[
+q_k(\alpha)\alpha-p_k(\alpha)=\alpha\Bigl(q_k(\alpha)-\frac{p_k(\alpha)}\alpha\Bigr)=\alpha\bigl(p_{k-1}(\alpha_1)-\alpha_1q_{k-1}(\alpha_1)\bigr).
+\]
+So \eqref{cfdist} follows by induction on $k$. For the last claim let $a=a_{j+1}\ge1$. Then $\alpha_j(a+1)>1$, hence $\alpha_ja>\frac a{a+1}\ge\frac12$ and $\alpha_j\alpha_{j+1}=1-a\alpha_j<\frac12$.
+\end{proof}
+
+\subsection{Gaussian integrals}
+For complex $a,b$ with $\Re a>0$ we have
+\begin{equation}\label{gauss}
+\int_\R e^{-ar^2+br}\,dr=\sqrt{\frac\pi a}\;e^{b^2/(4a)},
+\end{equation}
+where the square root has positive real part. For real $a>0$ and $b$ one completes the square, and the general case follows because both sides are holomorphic in $a$ and $b$.
+
+\section{Reduction to a bound for matrix products}\label{reduction}
+\begin{proof}[Proof of Theorem \ref{main}, assuming Theorem \ref{bounded}]
+Let $q=\e(\alpha)$ with $\alpha\in(0,1)$ irrational. Let $A_n/B_n$ be the convergents of \eqref{K}. Thus $A_{-1}=1$, $B_{-1}=0$, $A_0=B_0=1$, and for $n\ge1$
+\begin{equation}\label{rec}
+A_n=A_{n-1}+q^nA_{n-2},\qquad B_n=B_{n-1}+q^nB_{n-2};
+\end{equation}
+see \cite[pp.~7--8]{LW}. We claim that for $n\ge1$
+\begin{equation}\label{Cn}
+C_n(\alpha)=\begin{pmatrix}A_{n-1}&q^nA_{n-2}\\ B_{n-1}&q^nB_{n-2}\end{pmatrix},\qquad \abs{\det C_n(\alpha)}=1 .
+\end{equation}
+For $n=1$ the right-hand side is $\begin{psmallmatrix}1&q\\1&0\end{psmallmatrix}=M(q)$. If the formula holds for $n$, then
+\[
+C_{n+1}(\alpha)=\begin{pmatrix}A_{n-1}&q^nA_{n-2}\\ B_{n-1}&q^nB_{n-2}\end{pmatrix}\begin{pmatrix}1&q^{n+1}\\1&0\end{pmatrix}
+=\begin{pmatrix}A_{n-1}+q^nA_{n-2}&q^{n+1}A_{n-1}\\ B_{n-1}+q^nB_{n-2}&q^{n+1}B_{n-1}\end{pmatrix},
+\]
+and \eqref{rec} shows that it holds for $n+1$. The statement about the determinant follows from $\det M(z)=-z$.
+
+A nonzero vector in $\C^2$ represents a point of the Riemann sphere, and the chordal distance between the points represented by $u$ and $v$ is, in a suitable normalization, $d(u,v)=\abs{\det(u,v)}/(\norm u\norm v)$. In particular $d\le1$, and $d(u,v)=0$ only if $u$ and $v$ represent the same point. If $C$ is a $2\times2$ matrix with $\abs{\det C}=1$, then
+\begin{equation}\label{chordal}
+d(Cu,Cv)=\frac{\abs{\det(u,v)}}{\norm{Cu}\norm{Cv}}\ge\norm C^{-2}\,d(u,v).
+\end{equation}
+Take $C=C_{q_k}(\alpha)$ and let $u$, $v$ be the two coordinate vectors. By \eqref{Cn} and Theorem \ref{bounded}, the convergents with indices $q_k-1$ and $q_k-2$ have chordal distance at least $B^{-2}$, for every $k\ge0$. Since $q_k\to\infty$, the convergents have no limit in the sphere.
+
+Now we turn to general convergence. Let
+\[
+S_n(w)=\frac{A_n+wA_{n-1}}{B_n+wB_{n-1}} .
+\]
+By definition (\cite{Jacobsen}, see also \cite[Chapter 2]{LW}), $K(q)$ converges generally to $f$ if there are sequences $(v_n)$ and $(w_n)$ in the sphere such that $\liminf d(v_n,w_n)>0$ and $\lim S_n(v_n)=\lim S_n(w_n)=f$. From \eqref{Cn} and the recurrences we see that $S_n$ is the map $w\mapsto1+w$ followed by the M\"obius map of $C_n(\alpha)$. Indeed $(A_n,B_n)+w(A_{n-1},B_{n-1})=(1+w)(A_{n-1},B_{n-1})+q^n(A_{n-2},B_{n-2})$. The map $w\mapsto 1+w$ is given by a fixed matrix of determinant $1$. So by \eqref{chordal} and Theorem \ref{bounded} there is a constant $\delta_0>0$ with $d(S_n(v_n),S_n(w_n))\ge\delta_0\,d(v_n,w_n)$ whenever $n=q_k$. The right-hand side does not tend to $0$ as $k\to\infty$. Hence $S_n(v_n)$ and $S_n(w_n)$ cannot have the same limit.
+\end{proof}
+
+\section{The quantum dilogarithm}\label{secG}
+Let $0<\alpha\le1$. For $-(1+\alpha)<\Re w<0$ we define $G(w)=G_\alpha(w)$ by
+\begin{equation}\label{Gdef}
+\log G(w)=\int_{\R+i\varepsilon}\frac{e^{2(w+c)u}}{4\sinh(\alpha u)\sinh(u)}\,\frac{du}{u},\qquad 0<\varepsilon<\pi .
+\end{equation}
+The integral converges because $\abs{\Re(w+c)}<c$, and it does not depend on $\varepsilon$. In the notation that is now usual, $G(w)$ is Faddeev's quantum dilogarithm $\Phi_b(z)$ at $z=i(w+c)/b$, where $b^2=\alpha$. The next lemma is well known. We include a proof in order to fix the constants.
+
+\begin{lemma}\label{Gprop}
+The function $G$ extends to a meromorphic function on $\C$. All its poles are real and non-negative. It satisfies
+\begin{gather}
+G(w-\alpha)=(1-\e(w))\,G(w),\qquad G(w-1)=(1-\e(w/\alpha))\,G(w),\label{Gfe}\\
+G(w)\,G(-2c-w)=\kappa\,\e\Bigl(-\frac{(w+c)^2}{2\alpha}\Bigr),\label{Ginv}\\
+\overline{G(\bar w)}=\kappa^{-1}\e\Bigl(\frac{(w+c)^2}{2\alpha}\Bigr)G(w),\label{Gconj}
+\end{gather}
+where $\kappa=\e\bigl(\frac{1+\alpha^2}{24\alpha}\bigr)$.
+\end{lemma}
+\begin{proof}
+\emph{The first functional equation.} Suppose that $-1<\Re w<0$. Then both $w$ and $w-\alpha$ lie in the strip where \eqref{Gdef} is defined. Since $2c=1+\alpha$ and $1-e^{-2\alpha u}=2e^{-\alpha u}\sinh(\alpha u)$, we have
+\begin{equation}\label{diff}
+\log G(w)-\log G(w-\alpha)=\int_{\R+i\varepsilon}\frac{e^{(2w+1+\alpha)u}(1-e^{-2\alpha u})}{4u\sinh(\alpha u)\sinh(u)}\,du=\int_{\R+i\varepsilon}\frac{e^{(2w+1)u}}{2u\sinh u}\,du .
+\end{equation}
+Suppose also that $Y=\Im w>0$, and write $X=\Re w$. For a positive integer $N$ we move the path up to the line $\Im u=\pi(N+\frac12)$. On this line $\abs{\sinh u}=\cosh(\Re u)$, so the integral over it is at most
+\[
+e^{-2\pi Y(N+1/2)}\int_\R\frac{e^{(2X+1)t}}{2\pi(N+\frac12)\cosh t}\,dt ,
+\]
+which tends to $0$ as $N\to\infty$, because $\abs{2X+1}<1$. The integrand has simple poles at $u=i\pi n$, $n\ge1$. Since $\sinh'(i\pi n)=(-1)^n$ and $e^{(2w+1)i\pi n}=(-1)^n\e(nw)$, the residue at $i\pi n$ is $\frac{\e(nw)}{2\pi in}$. By the residue theorem, the integral \eqref{diff} is
+\[
+\sum_{n\ge1}\frac{\e(nw)}n=-\log(1-\e(w)).
+\]
+This proves the first equation of \eqref{Gfe} if $-1<\Re w<0$ and $\Im w>0$. Both sides are holomorphic in the strip $-1<\Re w<0$, so it holds there.
+
+\emph{The second functional equation.} In the same way, for $-\alpha<\Re w<0$,
+\[
+\log G(w)-\log G(w-1)=\int_{\R+i\varepsilon}\frac{e^{(2w+\alpha)u}}{2u\sinh(\alpha u)}\,du .
+\]
+Now the poles above the path are $u=i\pi n/\alpha$, with residues $\frac{\e(nw/\alpha)}{2\pi in}$, and we use the lines $\Im u=\frac\pi\alpha(N+\frac12)$. The result is $-\log(1-\e(w/\alpha))$.
+
+\emph{Continuation.} The strip in \eqref{Gdef} has width $1+\alpha>\alpha$, so we can continue $G$ step by step to the left by $G(w-\alpha)=(1-\e(w))G(w)$ and to the right by $G(w)=G(w-\alpha)/(1-\e(w))$. The first formula creates no poles. The second one gives, for $n\ge1$,
+\[
+G(w)=G(w-n\alpha)\prod_{j=0}^{n-1}\frac1{1-\e(w-j\alpha)} .
+\]
+If $\Re w\ge0$, we choose $n$ such that $-\alpha\le\Re(w-n\alpha)<0$. Then $G$ is holomorphic at $w-n\alpha$, and a pole can occur only if $w-j\alpha$ is an integer for some $j$. So all poles are real and non-negative. By the uniqueness of continuation both equations \eqref{Gfe} hold for the continued function.
+
+\emph{Inversion.} Let $\lambda(s)$ be the integral in \eqref{Gdef} with $w+c=s$, where $\abs{\Re s}<c$. The function $4u\sinh(\alpha u)\sinh(u)$ is odd. So the substitution $u\mapsto-u$ shows that
+\[
+\lambda(-s)=-\int_{\R-i\varepsilon}\frac{e^{2su}}{4u\sinh(\alpha u)\sinh(u)}\,du .
+\]
+Therefore $\lambda(s)+\lambda(-s)$ is the integral of $\frac{e^{2su}}{4u\sinh(\alpha u)\sinh(u)}$ over $\R+i\varepsilon$ minus the integral over $\R-i\varepsilon$, which is $-2\pi i$ times the residue at $u=0$. Near $u=0$
+\[
+\frac{e^{2su}}{4u\sinh(\alpha u)\sinh(u)}=\frac1{4\alpha u^3}\bigl(1+2su+2s^2u^2+\cdots\bigr)\Bigl(1-\frac{\alpha^2u^2}6+\cdots\Bigr)\Bigl(1-\frac{u^2}6+\cdots\Bigr),
+\]
+so the residue is $\frac1{4\alpha}\bigl(2s^2-\frac{1+\alpha^2}6\bigr)$, and
+\[
+\lambda(s)+\lambda(-s)=-\frac{\pi is^2}\alpha+\frac{\pi i(1+\alpha^2)}{12\alpha}=2\pi i\Bigl(-\frac{s^2}{2\alpha}+\frac{1+\alpha^2}{24\alpha}\Bigr).
+\]
+With $s=w+c$ we have $-s=(-2c-w)+c$, and this is \eqref{Ginv}.
+
+\emph{Complex conjugation.} If $u$ runs through $\R+i\varepsilon$, then $\bar u$ runs through $\R-i\varepsilon$. Hence $\overline{\lambda(s)}$ is the integral of $\frac{e^{2\bar su}}{4u\sinh(\alpha u)\sinh(u)}$ over $\R-i\varepsilon$, which is $-\lambda(-\bar s)$. In other words $\overline{G(\bar w)}=1/G(-2c-w)$. Together with \eqref{Ginv} this gives \eqref{Gconj}, first in the strip and then everywhere by continuation.
+\end{proof}
+
+We shall use \eqref{Gconj} mostly in the following form. If $w=X-iy$ with real $X$, $y$, then
+\begin{equation}\label{Glow}
+\abs{G(X-iy)}=e^{-2\pi(X+c)y/\alpha}\,\abs{G(X+iy)} .
+\end{equation}
+To see this, we take absolute values in \eqref{Gconj} and use that $\abs\kappa=1$, that $\abs{\e(z)}=e^{-2\pi\Im z}$, and that $\Im(w+c)^2=-2(X+c)y$.
+So it is enough to understand $G$ in the upper half-plane.
+
+Let $\varphi=(1+\sqrt5)/2$, and put
+\[
+t_0=\frac{\log\varphi}{2\pi}=0.0765\ldots,\qquad \delta=\frac{t_0}4 .
+\]
+The point $it_0$ will be the saddle point of our integrals. The next lemma describes $G$ for small $\alpha$, with an error that is uniform in $\alpha$. It must hold near the line $\Re w=0$, which contains the saddle point, and this is the reason for the second region.
+
+\begin{lemma}\label{Gasym}
+Let $w=X+iY$ belong to one of the regions
+\begin{itemize}
+\item[(a)] $-1+\delta\le X\le-\delta$ and $Y\ge-1$,
+\item[(b)] $-1-\delta\le X\le\delta$ and $Y\ge2\delta$.
+\end{itemize}
+Then, uniformly for $0<\alpha\le1$,
+\begin{equation}\label{asym}
+G(w)=(1-\e(w))^{-1/2}\exp\Bigl(\frac{\Li(\e(w))}{2\pi i\alpha}+E(w)\Bigr),\qquad \abs{E(w)}\le Ce^{-\pi Y}.
+\end{equation}
+\end{lemma}
+Here $\Li$ and the square root are defined by continuation from $Y=+\infty$. In the strip $-1<X<0$ the number $\e(w)$ is never a positive real number, so there they have their principal values. In region (b) we have $\abs{\e(w)}<1$, and they are given by the usual power series.
+\begin{proof}
+Put
+\[
+r(v)=\frac1{1-e^{-2v}}-\frac1{2v}-\frac12=\frac{\coth v}2-\frac1{2v}.
+\]
+Then $\dfrac{e^{\alpha u}}{2\sinh(\alpha u)}=\dfrac1{2\alpha u}+\dfrac12+r(\alpha u)$. So for $-1<X<0$ the integral \eqref{Gdef} is the sum of the three integrals
+\[
+\int\frac{e^{(2w+1)u}}{4\alpha u^2\sinh u}\,du,\qquad
+\int\frac{e^{(2w+1)u}}{4u\sinh u}\,du,\qquad
+E(w)=\int\frac{e^{(2w+1)u}\,r(\alpha u)}{2u\sinh u}\,du
+\]
+over $\R+i\varepsilon$. For $Y>0$ we compute the first two as in the proof of Lemma \ref{Gprop}. At $u=i\pi n$ the residues of the integrands are
+\[
+\frac{\e(nw)}{4\alpha(i\pi n)^2}=\frac1{2\pi i}\cdot\frac{\e(nw)}{2\pi i\alpha n^2}\qquad\text{and}\qquad\frac{\e(nw)}{4i\pi n}=\frac1{2\pi i}\cdot\frac{\e(nw)}{2n} .
+\]
+Since $\Li(z)=\sum_{n\ge1}z^n/n^2$ for $\abs z\le1$, the first two integrals are equal to $\Li(\e(w))/(2\pi i\alpha)$ and $-\frac12\log(1-\e(w))$. By continuation this holds in the whole strip $-1<X<0$.
+
+We next bound $r$. It is a meromorphic function with poles only at $i\pi n$, $n\ne0$, since the poles of $\frac12\coth v$ and $\frac1{2v}$ at $0$ cancel. If $\abs{\Re v}\ge\frac12$, then $\abs{\coth v}\le\coth\frac12$ and so $\abs{r(v)}\le C$. On the rectangle $\abs{\Re v}\le\frac12$, $0\le\Im v\le\frac\pi2+\frac12$ there are no poles, because $\frac\pi2+\frac12<\pi$, and so $\abs{r(v)}\le C$ there as well.
+
+In region (a) we integrate along $u=t+i\pi/2$, $t\in\R$. There $\abs{\sinh u}=\cosh t$. We have $\abs{r(\alpha u)}\le C$, because $0\le\Im(\alpha u)\le\pi/2$. Moreover $\abs u\ge\frac\pi2$ and $\abs{e^{(2w+1)u}}=e^{(2X+1)t-\pi Y}$ with $\abs{2X+1}\le1-2\delta$. Therefore
+\[
+\abs{E(w)}\le Ce^{-\pi Y}\int_\R\frac{e^{(1-2\delta)\abs t}}{\cosh t}\,dt\le Ce^{-\pi Y}.
+\]
+
+In region (b) suppose first that $-1<X<0$. We replace the line by the path $u=t+i(\frac\pi2+\abs t)$, $t\in\R$. This is allowed by Lemma \ref{move}. Indeed the poles of the integrand lie on the imaginary axis, which meets the region between the two paths only at their common point $i\pi/2$, and the estimates below, with $\tau\abs t$ in place of $\abs t$ for $0\le\tau\le1$, show that the integrand decays exponentially between the paths.
+
+On the new path $\abs{\sinh u}^2=\sinh^2t+\sin^2(\frac\pi2+\abs t)$. For $\abs t\ge\frac12$ this is at least $\sinh^2t\ge C^{-1}\cosh^2t$, and for $\abs t\le\frac12$ it is at least $\cos^2\frac12$. So $\abs{\sinh u}\ge C^{-1}\cosh t$. We also have $\abs{r(\alpha u)}\le C$. If $\abs{\alpha t}\ge\frac12$, this is the first bound for $r$ above. If $\abs{\alpha t}<\frac12$, then $0\le\Im(\alpha u)<\frac\pi2+\frac12$, and it is the second one. Finally
+\[
+\abs{e^{(2w+1)u}}=e^{(2X+1)t-2Y(\frac\pi2+\abs t)}\le e^{-\pi Y}e^{(\abs{2X+1}-2Y)\abs t}.
+\]
+In all of region (b) we have $\abs{2X+1}-2Y\le1+2\delta-4\delta=1-2\delta$. Hence the integral over the new path converges uniformly in (b), and it is bounded by $Ce^{-\pi Y}\int_\R e^{(1-2\delta)\abs t}(\cosh t)^{-1}dt\le Ce^{-\pi Y}$. It continues $E$ analytically to all of (b). Since the other terms in \eqref{asym} are holomorphic in (b), where $\abs{\e(w)}<1$, the formula holds in all of (b).
+\end{proof}
+
+\begin{lemma}\label{Gcone}
+Let $Y\ge2\delta$ and $\abs X\le Y+3$. Then, uniformly for $0<\alpha\le1$,
+\[
+\abs{G(X+iY)}\le C\exp\Bigl(\frac{1}{2\pi\alpha}\Im\Li(\e(X+iY))\Bigr).
+\]
+For fixed $\alpha$ we have $G(X+iY)\to1$ as $Y\to\infty$, uniformly in $\abs X\le Y+3$.
+\end{lemma}
+\begin{proof}
+If $-1\le X\le0$, both claims follow from Lemma \ref{Gasym}(b). The factor $(1-\e(w))^{-1/2}$ is bounded there, because $\abs{\e(w)}=e^{-2\pi Y}\le e^{-4\pi\delta}$. In general we shift $w$ by an integer $n$ with $\abs n\le Y+4$ so that its real part lies in $[-1,0]$. This does not change $\e(w)$. By the second equation of \eqref{Gfe}, it changes $G$ by a product of at most $Y+4$ factors $(1-\e(w'/\alpha))^{\pm1}$ with $\Im w'=Y$. Such a factor lies between $1-e^{-2\pi Y}$ and $(1-e^{-2\pi Y})^{-1}$ in modulus and differs from $1$ by $O(e^{-2\pi Y})$. So the product is bounded by $(1-e^{-2\pi Y})^{-(Y+4)}$. The logarithm of this is $O((Y+4)e^{-2\pi Y})$ for $Y\ge2\delta$. Hence the product is bounded by an absolute constant, and it tends to $1$ as $Y\to\infty$. (Here we used that $\abs{\e(w'/\alpha)}=e^{-2\pi Y/\alpha}\le e^{-2\pi Y}$.)
+\end{proof}
+
+\section{A function that satisfies two equations}\label{secF}
+Let $\Gamma$ be the straight line
+\[
+w=it_0+re^{i\pi/4},\qquad r\in\R,
+\]
+directed upwards. It crosses the real axis at $-t_0$, to the left of all poles of $G$. We define
+\begin{equation}\label{Fdef}
+F(x)=F_\alpha(x)=\int_\Gamma\e\Bigl(\frac{xw+w^2}\alpha\Bigr)G(w)\,dw,\qquad x\in\C .
+\end{equation}
+On the upper part of $\Gamma$ the function $G$ is bounded, by Lemma \ref{Gcone}, and $\abs{\e(w^2/\alpha)}$ decays like a Gaussian. On the lower part write $w=X-iy$. By \eqref{Glow}
+\begin{equation}\label{lowint}
+\Bigl|\e\Bigl(\frac{w^2}\alpha\Bigr)G(w)\Bigr|=e^{4\pi Xy/\alpha}\,e^{-2\pi(X+c)y/\alpha}\,\abs{G(\bar w)}=e^{2\pi(X-c)y/\alpha}\,\abs{G(\bar w)} .
+\end{equation}
+As $X=-t_0-y$ on $\Gamma$, the exponent is $-\frac{2\pi}\alpha(y+t_0+c)y$, and $\abs{G(\bar w)}$ is bounded for $y\ge2\delta$ by Lemma \ref{Gcone}, since $\abs X=y+t_0$. So the integrand decays like a Gaussian here too. The factor $\e(xw/\alpha)$ grows at most exponentially in $\abs w$, locally uniformly in $x$. So $F$ is an entire function.
+
+\begin{lemma}\label{twoeq}
+For all $x\in\C$,
+\[
+F(x)=F(x+\alpha)+\e(x+\alpha)F(x+2\alpha),\qquad F(x)=F(x+1)+\e\Bigl(\frac{x+1}\alpha\Bigr)F(x+2).
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{Gfe},
+\[
+F(x)-F(x+\alpha)=\int_\Gamma\e\Bigl(\frac{xw+w^2}\alpha\Bigr)(1-\e(w))G(w)\,dw=\int_\Gamma\e\Bigl(\frac{xw+w^2}\alpha\Bigr)G(w-\alpha)\,dw .
+\]
+Substitute $w=w'+\alpha$. Since
+\[
+\frac{x(w'+\alpha)+(w'+\alpha)^2}\alpha=\frac{(x+2\alpha)w'+w'^2}\alpha+x+\alpha ,
+\]
+the last integral equals $\e(x+\alpha)$ times the integral that defines $F(x+2\alpha)$, but taken over $\Gamma-\alpha$. There are no poles of $G$ to the left of $\Gamma$, and the integrand has Gaussian decay between $\Gamma-\alpha$ and $\Gamma$, by the estimates above. So Lemma \ref{move} allows us to move the path back to $\Gamma$, and this proves the first equation.
+
+For the second equation we write
+\[
+F(x)-F(x+1)=\int_\Gamma\e\Bigl(\frac{xw+w^2}\alpha\Bigr)\Bigl(1-\e\Bigl(\frac w\alpha\Bigr)\Bigr)G(w)\,dw=\int_\Gamma\e\Bigl(\frac{xw+w^2}\alpha\Bigr)G(w-1)\,dw ,
+\]
+substitute $w=w'+1$, and use
+\[
+\frac{x(w'+1)+(w'+1)^2}\alpha=\frac{(x+2)w'+w'^2}\alpha+\frac{x+1}\alpha .
+\]
+The path $\Gamma-1$ is moved back to $\Gamma$ in the same way.
+\end{proof}
+
+Let $\Psi(x)=\Psi_\alpha(x)$ be the matrix in \eqref{outline}. Lemma \ref{twoeq} says that
+\begin{equation}\label{Psieq}
+\Psi(x)=M(\e(x+\alpha))\,\Psi(x+\alpha),\qquad
+\Psi(x)^\T=M\Bigl(\e\Bigl(\frac{x+1}\alpha\Bigr)\Bigr)\,\Psi(x+1)^\T .
+\end{equation}
+In detail, the first equation means that
+\[
+\begin{pmatrix}F(x)&F(x+1)\\F(x+\alpha)&F(x+\alpha+1)\end{pmatrix}=\begin{pmatrix}1&\e(x+\alpha)\\1&0\end{pmatrix}\begin{pmatrix}F(x+\alpha)&F(x+\alpha+1)\\F(x+2\alpha)&F(x+2\alpha+1)\end{pmatrix}.
+\]
+The first column is the first equation of Lemma \ref{twoeq} at $x$, and the second column is the same equation at $x+1$, since $\e(x+1+\alpha)=\e(x+\alpha)$. The second equation of \eqref{Psieq} is checked in the same way. It uses the second equation of Lemma \ref{twoeq} at $x$ and at $x+\alpha$, and the fact that $\e(\frac{x+\alpha+1}\alpha)=\e(\frac{x+1}\alpha)$.
+
+\begin{lemma}\label{det}
+If $\alpha$ is irrational, then
+\[
+\det\Psi(x)=-i\alpha\;\e\Bigl(-\frac{1+\alpha^2}{4\alpha}\Bigr)\,\e\Bigl(-\frac{x^2+(1+\alpha)x}{2\alpha}\Bigr).
+\]
+In particular $\abs{\det\Psi(x)}=\alpha$ for real $x$.
+\end{lemma}
+\begin{proof}
+Let $W=\det\Psi$ and $Q(x)=\e\bigl(-\frac{x^2+(1+\alpha)x}{2\alpha}\bigr)$. Since $\det M(z)=-z$, \eqref{Psieq} gives
+\[
+W(x+\alpha)=-\e(-x-\alpha)W(x),\qquad W(x+1)=-\e\Bigl(-\frac{x+1}\alpha\Bigr)W(x).
+\]
+The function $Q$ satisfies the same two relations, because
+\begin{align*}
+\frac{(x+\alpha)^2+(1+\alpha)(x+\alpha)-x^2-(1+\alpha)x}{2\alpha}&=x+\alpha+\frac12,\\
+\frac{(x+1)^2+(1+\alpha)(x+1)-x^2-(1+\alpha)x}{2\alpha}&=\frac{x+1}\alpha+\frac12 .
+\end{align*}
+So the entire function $W/Q$ has the periods $1$ and $\alpha$. By Lemma \ref{periods} it is constant.
+
+To find the constant we let $x$ tend to $-i\infty$. We claim that for fixed $\alpha$ and each $\beta\in\{0,\alpha,1,1+\alpha\}$
+\begin{equation}\label{Fasym}
+F(x+\beta)=e^{i\pi/4}\sqrt{\frac\alpha2}\;\e\Bigl(-\frac{(x+\beta)^2}{4\alpha}\Bigr)(1+o(1)),\qquad x=-iT,\quad T\to+\infty .
+\end{equation}
+Given this, we use that $x^2+(x+1+\alpha)^2=2x^2+2(1+\alpha)x+(1+\alpha)^2$ and $(x+1)^2+(x+\alpha)^2=2x^2+2(1+\alpha)x+1+\alpha^2$, and we get
+\[
+F(x)F(x+1+\alpha)\sim\frac{i\alpha}2\,Q(x)\,\e\Bigl(-\frac{(1+\alpha)^2}{4\alpha}\Bigr),\qquad
+F(x+1)F(x+\alpha)\sim\frac{i\alpha}2\,Q(x)\,\e\Bigl(-\frac{1+\alpha^2}{4\alpha}\Bigr).
+\]
+The first right-hand side is the negative of the second, because $(1+\alpha)^2=1+\alpha^2+2\alpha$ and $\e(-\frac12)=-1$. Therefore $W(x)\sim-i\alpha\,\e(-\frac{1+\alpha^2}{4\alpha})Q(x)$, as claimed in the lemma.
+
+It remains to prove \eqref{Fasym}. We write $C'$ for constants that may depend on $\alpha$, and we begin with a crude bound for $G$ that holds far to the left:
+\begin{equation}\label{crude}
+\abs{G(X+iY)}\le e^{C'(1+\abs X)}\qquad\text{for }X\le-\tfrac12,\ Y\ge-1 .
+\end{equation}
+Indeed, the function $G$ is bounded on the half-strip where $\abs{X+c}\le\frac\alpha2$, that is, $-\frac12-\alpha\le X\le-\frac12$, and $Y\ge-1$, because it is continuous there and tends to $1$ as $Y\to\infty$. Every point in \eqref{crude} is reached from a point of this half-strip by at most $C'(1+\abs X)$ steps of length $\alpha$ to the left. By the first equation of \eqref{Gfe}, each step costs a factor of at most $1+e^{2\pi}$.
+
+We now move the path $\Gamma$ to the parallel line $w=-\frac{x+\beta}2+re^{i\pi/4}$. It crosses the real axis at $-\frac{\beta+T}2$. For large $T$ this is to the left of $-t_0$, so we meet no poles. For fixed $T$ the integrand has Gaussian decay between the two lines. At the upper end this follows from Lemma \ref{Gcone}, and at the lower end from \eqref{crude} and \eqref{Glow}, as in \eqref{lowint}. On this line
+\[
+\e\Bigl(\frac{(x+\beta)w+w^2}\alpha\Bigr)=\e\Bigl(-\frac{(x+\beta)^2}{4\alpha}\Bigr)e^{-2\pi r^2/\alpha},
+\]
+and $w=X+iY$ with
+\[
+X=-\frac\beta2+\frac r{\sqrt2},\qquad Y=\frac T2+\frac r{\sqrt2}.
+\]
+We divide the line into three parts.
+
+\emph{The part $Y\ge T/4$.} Here $\abs X\le Y+1$, so $G(w)=1+o(1)$ uniformly by Lemma \ref{Gcone}. Since $\int_\R e^{-2\pi r^2/\alpha}dr=\sqrt{\alpha/2}$, this part gives the main term.
+
+\emph{The part $-1\le Y\le T/4$.} Here $\frac r{\sqrt2}\le-\frac T4$, so $\abs r\ge\frac T{2\sqrt2}$ and $-C'-T\le X\le-\frac T4$. So for large $T$ we have $\abs{G(w)}\le e^{C'(1+T)}$ by \eqref{crude}, while $e^{-2\pi r^2/\alpha}\le e^{-\pi T^2/(4\alpha)}$, and the contribution of this part tends to $0$.
+
+\emph{The part $Y=-y$ with $y\ge1$.} Here $X=-\frac\beta2-\frac T2-y$. By \eqref{crude} we have $\abs{G(X+iy)}\le e^{C'(T+y)}$ for $T\ge1$. So by \eqref{Glow}, where $-(X+c)=\frac\beta2+\frac T2+y-c\le\frac T2+y$,
+\[
+\abs{G(w)}\le\exp\Bigl(\frac{2\pi y}\alpha\Bigl(\frac T2+y\Bigr)+C'(T+y)\Bigr).
+\]
+On the other hand $r^2=2(\frac T2+y)^2$. Hence $\abs{G(w)}e^{-2\pi r^2/\alpha}\le\exp\bigl(-\frac{2\pi}\alpha(\frac T2+y)^2+C'(T+y)\bigr)$, and the integral of this over $y\ge1$ tends to $0$ as $T\to\infty$. This completes the proof of \eqref{Fasym}.
+\end{proof}
+
+\section{Reflection symmetry and unitarity}\label{secsym}
+In this section $\alpha\in(0,1)$ is irrational. We first compute a Fourier transform. For other proofs and further formulas of this type see \cite{FKV}.
+
+For $\Re v>0$ let
+\begin{equation}\label{Ghat}
+\widehat G(v)=\int_{\Lambda}\e\Bigl(\frac{vw}\alpha\Bigr)G(w)\,dw .
+\end{equation}
+Here $\Lambda$ is the following path, directed upwards. It comes from infinity along the ray $\{-\mu+\rho e^{-i\pi/4}:\rho\ge0\}$ to the point $-\mu$, and then goes vertically upwards to $-\mu+i\infty$, where $\mu>0$. The ray goes to the lower right and passes below the poles of $G$, which are real and non-negative. On the vertical part $G$ is bounded and $\abs{\e(vw/\alpha)}=e^{-2\pi(\Re v\,\Im w-\mu\Im v)/\alpha}$ decays exponentially. On the ray \eqref{Glow} shows that $G$ has Gaussian decay. So $\widehat G$ is analytic in the half-plane $\Re v>0$. By Lemma \ref{move} it does not depend on $\mu$. If $0<\mu<c$ and $0<\Re v<c-\mu$, the ray may be replaced by the vertical half-line below $-\mu$, because by \eqref{Glow}
+\[
+\Bigl|\e\Bigl(\frac{vw}\alpha\Bigr)G(w)\Bigr|=O\Bigl(e^{2\pi(\Re v-c-X)y/\alpha}\,e^{-2\pi X\Im v/\alpha}\Bigr)\qquad(w=X-iy,\ X\ge-\mu,\ y\to\infty).
+\]
+
+\begin{lemma}\label{fourier}
+There is a constant $\gamma\ne0$, depending on $\alpha$, such that for $\Re v>0$
+\[
+\widehat G(v)=\gamma\,\e\Bigl(\frac{(v-c)^2}{2\alpha}\Bigr)G(-v).
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{Gfe}, and since we may shift $\Lambda$ to the left,
+\[
+\widehat G(v)-\widehat G(v+\alpha)=\int_\Lambda\e\Bigl(\frac{vw}\alpha\Bigr)G(w-\alpha)\,dw=\e(v)\,\widehat G(v).
+\]
+Here we substituted $w=w'+\alpha$, which gives the factor $\e(v\alpha/\alpha)=\e(v)$. So
+\[
+\widehat G(v+\alpha)=(1-\e(v))\,\widehat G(v),\qquad \widehat G(v+1)=\Bigl(1-\e\Bigl(\frac v\alpha\Bigr)\Bigr)\widehat G(v),
+\]
+where the second equation is proved in the same way, with $G(w-1)$ in place of $G(w-\alpha)$. The function $g(v)=1/G(v-2c)$ satisfies the same two equations. Indeed, since $2c=1+\alpha$, we have $g(v+\alpha)=1/G(v-1)$ and $g(v+1)=1/G(v-\alpha)$, while \eqref{Gfe} gives
+\[
+G(v-1-\alpha)=(1-\e(v-1))\,G(v-1),\qquad G(v-\alpha-1)=\Bigl(1-\e\Bigl(\frac{v-\alpha}\alpha\Bigr)\Bigr)G(v-\alpha).
+\] Consequently the function
+\[
+P(v)=\widehat G(v)\,G(v-2c)
+\]
+satisfies $P(v+\alpha)=P(v)$ and $P(v+1)=P(v)$ whenever both sides are defined. Now $\widehat G$ is analytic for $\Re v>0$, and $G(v-2c)$ is analytic for $\Re v<2c=1+\alpha$. So $P$ is analytic in the strip $0<\Re v<1+\alpha$. This strip is wider than each of the two periods. Hence we can use the period $1$ to extend $P$ to an entire function. The extension also has the period $\alpha$, because $P(v+\alpha)=P(v)$ holds for $0<\Re v<1$. By Lemma \ref{periods} it is a constant $P_0$. We have $P_0\neq0$, since on a vertical line $\widehat G$ is the Fourier transform of a nonzero integrable function. Finally, \eqref{Ginv} with $w=v-2c$ says that $1/G(v-2c)=\kappa^{-1}\e\bigl(\frac{(v-c)^2}{2\alpha}\bigr)G(-v)$.
+\end{proof}
+
+\begin{proposition}\label{reflection}
+There is a constant $\omega_0$ with $\abs{\omega_0}=1$ such that for all real $x$
+\[
+\overline{F(1+\alpha-x)}=\omega_0\,\e\Bigl(\frac{(x-c)^2}{2\alpha}\Bigr)F(x).
+\]
+\end{proposition}
+\begin{proof}
+In this proof we write $f\doteq g$ if $f$ is equal to $g$ times a nonzero constant that does not depend on $x$. We take complex conjugates in \eqref{Fdef}. If $w$ runs through $\Gamma$, then $\bar w$ runs through $\overline\Gamma$. So, with $w$ in place of $\bar w$, \eqref{Gconj} gives for real $x$
+\[
+\begin{aligned}
+\overline{F(2c-x)}&=\int_{\overline\Gamma}\e\Bigl(-\frac{(2c-x)w+w^2}\alpha\Bigr)\overline{G(\bar w)}\,dw\\
+&=\kappa^{-1}\int_{\overline\Gamma}\e\Bigl(-\frac{(2c-x)w+w^2}\alpha+\frac{(w+c)^2}{2\alpha}\Bigr)G(w)\,dw .
+\end{aligned}
+\]
+The argument of $\e$ in the last integral is $\frac1\alpha\bigl(-\frac12w^2+(x-c)w+\frac12c^2\bigr)$. Therefore
+\[
+\overline{F(2c-x)}\doteq L(x),\qquad L(x)=\int_{\overline\Gamma}\e\Bigl(\frac{-\frac12w^2+(x-c)w}\alpha\Bigr)G(w)\,dw ,
+\]
+where $\overline\Gamma$ is the complex conjugate of $\Gamma$. We have to show that $L(x)\doteq\e\bigl(\frac{(x-c)^2}{2\alpha}\bigr)F(x)$. Both sides are entire functions of $x$, so we may assume that
+\[
+\frac c2<x<c .
+\]
+Put $\mu=c/2$ and fix $\eta$ with $0<\eta<c/4$.
+
+\emph{Step 1: vertical paths.} We claim that for these $x$
+\begin{equation}\label{vert}
+L(x)\doteq\int_{\Re w=-\mu}\e\Bigl(\frac{-\frac12w^2+(x-c)w}\alpha\Bigr)G(w)\,dw,\qquad
+F(x)=\int_{\Re w=-\eta}\e\Bigl(\frac{xw+w^2}\alpha\Bigr)G(w)\,dw .
+\end{equation}
+All paths involved cross the real axis at negative points, and the poles of $G$ are real and non-negative. So we meet no poles, and we only have to check the decay of the integrands between the old and the new paths. Write $w=X+iY$, and $w=X-iy$ in the lower half-plane, and use Lemma \ref{Gcone} and \eqref{Glow}. The integrand of $L$ is
+\begin{align*}
+&O\bigl(e^{-2\pi(x-c-X)Y/\alpha}\bigr)&&\text{as }Y\to+\infty,\text{ where }X\le-\mu,\text{ so that }x-c-X\ge x-\tfrac c2>0;\\
+&O\bigl(e^{2\pi(x-2c-2X)y/\alpha}\bigr)&&\text{as }y\to+\infty,\text{ where }X\ge-\mu,\text{ so that }x-2c-2X\le x-c<0 .
+\end{align*}
+The integrand of $F$ is
+\begin{align*}
+&O\bigl(e^{-2\pi(x+2X)Y/\alpha}\bigr)&&\text{as }Y\to+\infty,\text{ where }X\ge-\eta,\text{ so that }x+2X\ge x-2\eta>0;\\
+&O\bigl(e^{2\pi(x+X-c)y/\alpha}\bigr)&&\text{as }y\to+\infty,\text{ where }X\le-\eta,\text{ so that }x+X-c<0 .
+\end{align*}
+This proves \eqref{vert}.
+
+\emph{Step 2: Fourier inversion.} Let $v=\eta+iV$. By Lemma \ref{fourier} and \eqref{Glow}, $\widehat G(v)$ is bounded as $V\to+\infty$ and is $O(e^{-2\pi(c-\eta)\abs V/\alpha})$ as $V\to-\infty$. On the line $\Re w=-\mu$ we have $\abs{\e(-vw/\alpha)}=e^{2\pi(\eta\Im w-\mu V)/\alpha}$. As $0<\mu<c-\eta$, the integral
+\begin{equation}\label{inversion}
+G(w)\doteq\int_{\Re v=\eta}\e\Bigl(-\frac{vw}\alpha\Bigr)\widehat G(v)\,dv\qquad(\Re w=-\mu)
+\end{equation}
+converges absolutely. To see that the equality is a case of the Fourier inversion theorem, put $w=-\mu+iY$. By \eqref{Ghat} with the vertical path, which is allowed since $\eta<c-\mu$,
+\[
+\widehat G(\eta+iV)\,\e\Bigl(\frac{(\eta+iV)\mu}\alpha\Bigr)=i\int_\R\Bigl(e^{-2\pi\eta Y/\alpha}\,G(-\mu+iY)\Bigr)\,\e\Bigl(-\frac{YV}\alpha\Bigr)dY .
+\]
+So the left-hand side is, as a function of $V/\alpha$, the Fourier transform of the integrable continuous function $ie^{-2\pi\eta Y/\alpha}G(-\mu+iY)$ of $Y$. As it is integrable too, the inversion theorem gives \eqref{inversion}.
+
+\emph{Step 3: interchange of integrals.} We want to insert \eqref{inversion} into the first integral of \eqref{vert}. The double integral does not converge absolutely, so for $\varepsilon>0$ we put
+\[
+L_\varepsilon(x)=\int_{\Re w=-\mu}e^{\varepsilon w^2}\,\e\Bigl(\frac{-\frac12w^2+(x-c)w}\alpha\Bigr)G(w)\,dw .
+\]
+On the line of integration $\abs{e^{\varepsilon w^2}}\le e^{\varepsilon\mu^2}$. Hence, as $\varepsilon\to0$, $L_\varepsilon(x)$ converges to the first integral in \eqref{vert} by dominated convergence. For $\varepsilon>0$ the factor $e^{\varepsilon w^2}$ decays like a Gaussian on the line, and $\abs{\e(-vw/\alpha)\widehat G(v)}$ is at most $e^{2\pi\eta\Im w/\alpha}$ times an integrable function of $v$. So the double integral converges absolutely, and we may interchange the integrals by Fubini's theorem. Let $a=\varepsilon-\frac{\pi i}\alpha$. The integral over $w$ is
+\[
+\int_{\Re w=-\mu}\exp\Bigl(aw^2+\frac{2\pi i}\alpha(x-c-v)w\Bigr)dw=i\sqrt{\frac\pi a}\;\exp\Bigl(\frac{\pi^2(x-c-v)^2}{\alpha^2a}\Bigr).
+\]
+To see this, move the line to $\Re w=0$, put $w=ir$ and use \eqref{gauss}. Put $p=x-c-\eta$, so that $x-c-v=p-iV$ and $p<0$. Using $\frac1a=\bar a/\abs a^2$ we find
+\[
+\Re\frac{\pi^2(p-iV)^2}{\alpha^2a}=\frac{\pi^2}{\alpha^2\abs a^2}\Bigl(\varepsilon(p^2-V^2)+\frac{2\pi pV}\alpha\Bigr)\le\varepsilon p^2+\frac{2\pi pV}\alpha\,\theta,\qquad \theta=\frac{\pi^2}{\alpha^2\abs a^2}\in(0,1],
+\]
+and $\theta\to1$ as $\varepsilon\to0$. For $V\to+\infty$ the exponential of this decays, uniformly for small $\varepsilon$, while $\widehat G(v)$ is bounded. For $V\to-\infty$ it is $O(e^{2\pi\abs p\abs V/\alpha})$, while $\widehat G(v)=O(e^{-2\pi(c-\eta)\abs V/\alpha})$, and $\abs p=c+\eta-x<c-\eta$ because $x>2\eta$. So by dominated convergence we may let $\varepsilon\to0$ under the integral over $v$. As $\varepsilon\to0$ we have $a\to-\frac{\pi i}\alpha$, and the exponent $\frac{\pi^2(x-c-v)^2}{\alpha^2a}$ tends to $\frac{\pi i(x-c-v)^2}\alpha$. With Lemma \ref{fourier} we obtain
+\[
+L(x)\doteq\int_{\Re v=\eta}\e\Bigl(\frac{(x-c-v)^2}{2\alpha}\Bigr)\widehat G(v)\,dv
+\doteq\int_{\Re v=\eta}\e\Bigl(\frac{(x-c-v)^2+(v-c)^2}{2\alpha}\Bigr)G(-v)\,dv .
+\]
+
+\emph{Step 4: conclusion.} We have $\frac12(x-c-v)^2+\frac12(v-c)^2=v^2-xv+\frac12(x-c)^2+\frac12c^2$. Substituting $v=-w$ and using the second formula in \eqref{vert}, we get $L(x)\doteq\e\bigl(\frac{(x-c)^2}{2\alpha}\bigr)F(x)$.
+
+This proves the proposition with some constant $\omega_0\ne0$. In particular $\abs{F(2c-x)}=\abs{\omega_0}\,\abs{F(x)}$ for all real $x$. Applying this twice we get $\abs{\omega_0}^2=1$, since $F$ does not vanish identically on $\R$ by Lemma \ref{det}.
+\end{proof}
+
+\begin{corollary}\label{unitary}
+The matrix $\alpha^{-1/2}\,\Psi_\alpha(0)$ is unitary.
+\end{corollary}
+\begin{proof}
+Let $a=F(0)$, $b=F(\alpha)$ and $\omega=\omega_0\,\e\bigl(\frac{c^2}{2\alpha}\bigr)$. Proposition \ref{reflection} at $x=0$ gives $\overline{F(1+\alpha)}=\omega a$. At $x=\alpha$ it gives
+\[
+\overline{F(1)}=\omega_0\,\e\Bigl(\frac{(\alpha-c)^2}{2\alpha}\Bigr)b=-\omega b ,
+\]
+because $c^2-(\alpha-c)^2=\alpha(2c-\alpha)=\alpha$ and $\e(-\frac12)=-1$. Therefore
+\[
+\Psi(0)=\begin{pmatrix}a&-\bar\omega\,\bar b\\ b&\phantom{-}\bar\omega\,\bar a\end{pmatrix}.
+\]
+The two columns are orthogonal and have the same norm $(\abs a^2+\abs b^2)^{1/2}$. Moreover $\abs a^2+\abs b^2=\abs{\det\Psi(0)}=\alpha$ by Lemma \ref{det}.
+\end{proof}
+
+\begin{remark}
+The sign in $\overline{F(1)}=-\omega b$ is essential. A matrix of the form $\begin{psmallmatrix}a&-\bar\omega\bar b\\b&\bar\omega\bar a\end{psmallmatrix}$ is a scalar multiple of a unitary matrix. With the other sign we would get $\begin{psmallmatrix}a&\bar\omega\bar b\\b&\bar\omega\bar a\end{psmallmatrix}$, which up to unitary factors and scalars is an element of the non-compact group $SU(1,1)$, and unitarity would not follow.
+
+The sign has the following explanation. Consider the two-dimensional space of all solutions $f=(f_n)$ of the recurrence $f_{n-1}=f_n+\e(n\alpha)f_{n+1}$, $n\in\mathbb Z$. The reflection $x\mapsto\alpha-x$ of the points $x=n\alpha$ induces on it the antilinear map
+\[
+(Jf)_n=\overline{\omega_0\,\e\Bigl(\frac{((1-n)\alpha-c)^2}{2\alpha}\Bigr)f_{1-n}}\,,
+\]
+and a short computation gives $J^2=-1$. So the solution space carries a quaternionic structure. We do not use this.
+\end{remark}
+
+\section{A bound that is uniform in \texorpdfstring{$\alpha$}{alpha}}\label{secunif}
+We need to know how $\Psi_\alpha(y)$ changes when $y$ moves away from $0$, for all $\alpha$ at the same time. When $\alpha$ is small, Lemma \ref{Gasym} shows that the integrand in \eqref{Fdef}, at $x=\alpha s$, has the modulus $e^{h(w)/\alpha}$ up to factors that do not depend strongly on $\alpha$, where
+\[
+h(w)=\Re\Bigl(2\pi iw^2+\frac{\Li(\e(w))}{2\pi i}\Bigr).
+\]
+
+\begin{lemma}\label{phase}
+If $w=X+i(X+t_0)$ with $X\ge-\frac12$, then $h(w)\le-2\pi X^2$.
+\end{lemma}
+\begin{proof}
+Write $\xi=\e(w)$, and regard $h$ as a function of $X$. The path starts at $w=-\frac12+i(t_0-\frac12)$. It stays in the strip $-1<\Re w<0$ until it reaches $it_0$, and after that $\abs\xi<1$. So $\xi$ never meets $[1,\infty)$, and we can use the principal values of $\Li(\xi)$ and $\log(1-\xi)$ on the whole path. We have $z\Li'(z)=-\log(1-z)$ and $\frac{d\xi}{dw}=2\pi i\xi$, hence $\frac d{dw}\Li(\xi)=-2\pi i\log(1-\xi)$. Since
+\[
+\frac d{dw}\Bigl(2\pi iw^2+\frac{\Li(\xi)}{2\pi i}\Bigr)=4\pi iw-\log(1-\xi)\qquad\text{and}\qquad\frac{dw}{dX}=1+i ,
+\]
+we find, by taking real parts of $(1+i)(4\pi iw-\log(1-\xi))$ and of its derivative $(1+i)^2\bigl(4\pi i+\frac{2\pi i\xi}{1-\xi}\bigr)$, where $(1+i)^2=2i$,
+\begin{align*}
+h'(X)&=-8\pi X-4\pi t_0-\log\abs{1-\xi}+\arg(1-\xi),\\
+h''(X)&=-8\pi-4\pi\Re\frac{\xi}{1-\xi}=-4\pi-4\pi\Re\frac1{1-\xi}.
+\end{align*}
+At $X=0$ we have $\xi=\varphi^{-1}$ and $1-\xi=\varphi^{-2}$. So $h(0)=0$, and $h'(0)=-4\pi t_0+2\log\varphi=0$ by the choice of $t_0$. It is therefore enough to show that $h''\le-4\pi$, that is, $\Re\frac1{1-\xi}\ge0$, that is, $\Re\xi\le1$. Then $h(X)\le-2\pi X^2$ follows by integrating twice from $0$.
+
+If $X\ge-t_0$, then $\abs\xi\le1$. Suppose that $-\frac12\le X<-t_0$, and let $\theta=2\pi\abs X\in(0,\pi]$. Then $\abs\xi=e^{-2\pi(X+t_0)}=\varphi^{-1}e^\theta$, and so $\Re\xi=\varphi^{-1}e^\theta\cos\theta$. On $[0,\pi]$ the function $e^\theta\cos\theta$ is largest at $\theta=\pi/4$. Hence $\Re\xi\le\varphi^{-1}e^{\pi/4}/\sqrt2<0.96$.
+\end{proof}
+
+\begin{lemma}\label{Fbound}
+Let $S=\{s\in\C:-\frac54\le\Re s\le\frac94,\ \abs{\Im s}\le\frac14\}$. Then $\abs{F_\alpha(\alpha s)}\le C\sqrt\alpha$ for all $\alpha\in(0,1)$ and $s\in S$.
+\end{lemma}
+\begin{proof}
+\emph{The case $\frac12\le\alpha<1$.} On the part of $\Gamma$ where $\abs{\Im w}\ge2\delta$, Lemma \ref{Gcone} and \eqref{lowint} show that the integrand in \eqref{Fdef} decays like a Gaussian, uniformly in $\alpha\in[\frac12,1]$ and in $x=\alpha s$, $s\in S$. Indeed, for such $\alpha$ the exponential in Lemma \ref{Gcone} is bounded by an absolute constant, and $\abs{\e(sw)}\le e^{C(1+\abs w)}$. The rest of $\Gamma$ is a compact segment inside the strip $-1<\Re w<0$, where the integrand is a continuous function of $(\alpha,s,w)$. So $\abs{F(\alpha s)}\le C\le C\sqrt{2\alpha}$.
+
+\emph{The case $0<\alpha<\frac12$: the path.} Let $\Gamma_1$ be the part of $\Gamma$ with $\Re w\ge-\frac12$. Let $\Gamma_2$ be the half-line $w=-\frac12-iy$, $y\ge y_0=\frac12-t_0$, which ends at the starting point of $\Gamma_1$. We claim that in \eqref{Fdef} we may replace $\Gamma$ by $\Gamma_2$ followed by $\Gamma_1$. We have to bound the integrand at the points $w=X-iy$ with $X\le-\frac12$ and $\abs X\le y+t_0$. Since $X=-\abs X$, \eqref{lowint} gives
+\begin{equation}\label{sector}
+\Bigl|\e\Bigl(sw+\frac{w^2}\alpha\Bigr)G(w)\Bigr|=\exp\Bigl(2\pi\Bigl(y\Re s-X\Im s-\frac{(\abs X+c)y}\alpha\Bigr)\Bigr)\abs{G(\bar w)} .
+\end{equation}
+Since $\frac1\alpha>2$ and $\frac c\alpha=\frac12+\frac1{2\alpha}$, we have
+\[
+\frac{\abs X+c}\alpha=\frac{\abs X-\frac12}\alpha+\frac1\alpha+\frac12\ge2\Bigl(\abs X-\frac12\Bigr)+\frac52 .
+\]
+As $\Re s\le\frac94$ and $\abs{X\Im s}\le\frac14\abs X=\frac14(\abs X-\frac12)+\frac18$, the exponent in \eqref{sector} is at most $2\pi(\frac18-\frac y4)$ for $y\ge1$, and only large $y$ matter here. The factor $\abs{G(\bar w)}$ is bounded for fixed $\alpha$, by Lemma \ref{Gcone}. So the integrand decays exponentially in $y$, uniformly between the two paths, and the claim follows from Cauchy's theorem.
+
+\emph{The integral over $\Gamma_2$.} For $w=-\frac12-iy$ we have $\Li(\e(\bar w))=\Li(-e^{-2\pi y})\in\R$. So $\abs{G(\bar w)}\le C$ by Lemma \ref{Gcone}. By \eqref{sector} with $\abs X=\frac12$ the integrand is at most
+\[
+C\exp\Bigl(2\pi y\Bigl(\frac94-\frac1\alpha-\frac12\Bigr)\Bigr)\le Ce^{-\pi y/(4\alpha)},
+\]
+because $\frac1\alpha-\frac74\ge\frac1{8\alpha}$ for $\alpha\le\frac12$. Hence the integral is at most $C\alpha$.
+
+\emph{The integral over $\Gamma_1$.} We claim that on $\Gamma_1$
+\[
+\abs{G(w)}\le C\exp\Bigl(\frac1\alpha\Re\frac{\Li(\e(w))}{2\pi i}\Bigr).
+\]
+Where $\Im w\ge2\delta$ this is Lemma \ref{Gcone}. Where $\Im w<2\delta=\frac{t_0}2$ we have $-\frac12\le\Re w<-\frac{t_0}2=-2\delta$ and $\Im w>-\frac12$. So Lemma \ref{Gasym}(a) applies, and $\abs{1-\e(w)}$ is bounded from below. By the claim and Lemma \ref{phase}, the integrand on $\Gamma_1$ is at most $Ce^{C\abs X}e^{-2\pi X^2/\alpha}$, where $X=\Re w$. Since $\alpha<1$, the substitution $X=\sqrt\alpha\,t$ gives
+\[
+\int_\R e^{C\abs X}e^{-2\pi X^2/\alpha}\,dX=\sqrt\alpha\int_\R e^{C\sqrt\alpha\abs t-2\pi t^2}\,dt\le\sqrt\alpha\int_\R e^{C\abs t-2\pi t^2}\,dt .
+\]
+So the integral over $\Gamma_1$ is at most $C\sqrt\alpha$, and the lemma is proved.
+\end{proof}
+
+\begin{proposition}\label{lipschitz}
+There is an absolute constant $C_1$ such that for every irrational $\alpha\in(0,1)$ and every real $y$ with $\abs y\le\alpha$
+\[
+\alpha^{-1/2}\,\norm{\Psi_\alpha(y)}\le1+C_1\frac{\abs y}\alpha .
+\]
+\end{proposition}
+\begin{proof}
+Write $y=\alpha s$ with $\abs s\le1$. By Corollary \ref{unitary} the left side is $1$ for $s=0$. So it is enough to show that the derivatives with respect to $s$ of the four entries of $\Psi(\alpha s)$ are at most $C\sqrt\alpha$ in modulus for $-1\le s\le1$. Then $\norm{\Psi(\alpha s)-\Psi(0)}\le2C\sqrt\alpha\,\abs s$, and the claim follows from the triangle inequality.
+
+Lemma \ref{Fbound} and Cauchy's estimate on discs of radius $\frac14$ give $\abs{\frac d{ds}F(\alpha s)}\le C\sqrt\alpha$ for $-1\le s\le2$. This covers the first column, with the entries $F(\alpha s)$ and $F(\alpha(1+s))$. The entries of the second column are $F(1+\alpha s)$ and $F(1+\alpha+\alpha s)$. For small $\alpha$ the integral \eqref{Fdef} for them has very large cancellations, and it would not be easy to bound it directly. Here the reflection symmetry helps once more. By Proposition \ref{reflection} they are the complex conjugates of
+\[
+\omega_0\,\e\Bigl(\frac{(x-c)^2}{2\alpha}\Bigr)F(x)\qquad\text{at } x=\alpha(1-s)\text{ and at }x=-\alpha s .
+\]
+These points lie in $[-\alpha,2\alpha]$. The factor $\e(\cdot)$ has modulus $1$, and the derivative of $\frac{(x-c)^2}{2\alpha}$ with respect to $s$ is $-(x-c)$, which is bounded. So the derivatives of these entries are at most $C\sqrt\alpha$ as well.
+\end{proof}
+
+\section{Renormalization and the end of the proof}\label{secren}
+\begin{proposition}\label{renorm}
+Let $\alpha\in(0,1)$ be irrational, let $m,n\ge0$ be integers, and let $y=n\alpha-m$. Then
+\[
+\norm{C_n(\alpha)}\le\norm{C_m(1/\alpha)}\cdot\alpha^{-1/2}\,\norm{\Psi_\alpha(y)} .
+\]
+\end{proposition}
+\begin{proof}
+We start at the point $x=-m$ and go to the right in two ways. After $n$ steps of length $\alpha$ we arrive at $y$. Since $\e(-m+j\alpha)=\e(j\alpha)$, the first equation of \eqref{Psieq} gives
+\[
+\Psi(-m)=C_n(\alpha)\,\Psi(y).
+\]
+After $m$ steps of length $1$ we arrive at $0$. With $\beta=\e(1/\alpha)$, the second equation of \eqref{Psieq} gives
+\[
+\Psi(-m)^\T=D\,\Psi(0)^\T,\qquad D=M(\beta^{-(m-1)})\cdots M(\beta^{-1})M(1),
+\]
+where $D=I$ if $m=0$. Comparing the two expressions for $\Psi(-m)$ we obtain
+\begin{equation}\label{exact}
+C_n(\alpha)=\Psi(0)\,D^\T\,\Psi(y)^{-1}.
+\end{equation}
+Here $\norm{\Psi(0)}=\sqrt\alpha$ by Corollary \ref{unitary}. By \eqref{matfacts} and Lemma \ref{det} we have $\norm{\Psi(y)^{-1}}=\norm{\Psi(y)}/\alpha$. So
+\[
+\norm{C_n(\alpha)}\le\sqrt\alpha\cdot\norm{D^\T}\cdot\frac{\norm{\Psi(y)}}\alpha=\norm D\cdot\alpha^{-1/2}\norm{\Psi(y)},
+\]
+and it remains to show that
+\begin{equation}\label{DC}
+\norm D=\norm{C_m(1/\alpha)} .
+\end{equation}
+This is clear for $m=0$. For $m\ge1$ we write
+\[
+M(z)=A_0\begin{pmatrix}1&0\\0&z\end{pmatrix},\qquad A_0=\begin{pmatrix}1&1\\1&0\end{pmatrix},\qquad d_j=\begin{pmatrix}1&0\\0&\beta^j\end{pmatrix}.
+\]
+Then $D=A_0\,d_{-(m-1)}\,A_0\cdots d_{-1}\,A_0$. The matrix $A_0$ is real and symmetric, and the conjugate transpose of $d_{-j}$ is $d_j$. So the conjugate transpose of $D$ is
+\[
+D^*=A_0\,d_1\,A_0\,d_2\cdots A_0\,d_{m-1}\,A_0=C_m(1/\alpha)\,d_m^{-1}.
+\]
+As $d_m$ is unitary, \eqref{DC} follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{bounded}]
+We use the notation of Lemma \ref{cf}. (If $\alpha>\frac12$, then $a_1=1$ and $q_0=q_1=1$. This causes no problem.) For $k=0$ we have $C_{q_0}(\alpha)=C_1(\alpha)=M(\e(\alpha))=A_0\begin{psmallmatrix}1&0\\0&\e(\alpha)\end{psmallmatrix}$. Its norm is $\norm{A_0}=\varphi$, because $A_0$ is symmetric with the eigenvalues $\varphi$ and $-\varphi^{-1}$.
+
+Let $k\ge1$, and apply Proposition \ref{renorm} with $n=q_k(\alpha)$ and $m=p_k(\alpha)$. Since $1/\alpha$ and $\alpha_1$ differ by an integer, $C_m(1/\alpha)=C_m(\alpha_1)$, and $m=q_{k-1}(\alpha_1)$ by \eqref{cfshift}. The number $y=n\alpha-m$ satisfies $\abs y=\alpha_0\alpha_1\cdots\alpha_k\le\alpha$ by \eqref{cfdist}. So Proposition \ref{lipschitz} gives
+\[
+\norm{C_{q_k(\alpha)}(\alpha)}\le(1+C_1\,\alpha_1\alpha_2\cdots\alpha_k)\,\norm{C_{q_{k-1}(\alpha_1)}(\alpha_1)} .
+\]
+We apply this inequality $k$ times, to the pairs $(\alpha,k),(\alpha_1,k-1),\dots,(\alpha_{k-1},1)$. The application to $(\alpha_{j-1},k-j+1)$ gives the factor $1+C_1\alpha_j\alpha_{j+1}\cdots\alpha_k$. At the end we arrive at $C_{q_0}(\alpha_k)$, whose norm is $\varphi$. Hence
+\[
+\norm{C_{q_k(\alpha)}(\alpha)}\le\varphi\prod_{j=1}^k(1+C_1\,\alpha_j\alpha_{j+1}\cdots\alpha_k)\le\varphi\exp\Bigl(C_1\sum_{j=1}^k\alpha_j\alpha_{j+1}\cdots\alpha_k\Bigr).
+\]
+Finally, $\alpha_i\alpha_{i+1}<\frac12$ for every $i$, by Lemma \ref{cf}. So a product of $l$ consecutive $\alpha_i$ is at most $2^{-\lfloor l/2\rfloor}$, and the last sum is at most $1+2(\frac12+\frac14+\cdots)=3$. The theorem holds with $B=\varphi e^{3C_1}$.
+\end{proof}
+
+\section{Numerical examples and questions}\label{numerics}
+Table \ref{table} illustrates Theorem \ref{bounded}. For four numbers $\alpha$ and some $k$ it shows $\norm{C_{q_k}(\alpha)}$, and next to it the maximum of $\norm{C_n(\alpha)}$ for $q_{k-1}<n\le q_k$. The values were computed from the definition with 600 binary digits. High precision is needed here. The norm can become very large and then small again, and in double precision all information is lost on the way.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrl@{\qquad\qquad}lrrl}
+\toprule
+$\alpha$&$q_k$&$\norm{C_{q_k}}$&max&$\alpha$&$q_k$&$\norm{C_{q_k}}$&max\\
+\midrule
+$(\sqrt5-1)/2$&$89$&$2.071$&$4.92$&$e-2$&$71$&$1.657$&$6.39$\\
+&$610$&$2.076$&$7.37$&&$465$&$1.661$&$15.2$\\
+&$1597$&$2.077$&$10.6$&&$1001$&$1.656$&$21.0$\\
+&$10946$&$2.077$&$15.8$&&$8544$&$1.537$&$68.0$\\
+\addlinespace
+$\sqrt2-1$&$70$&$1.792$&$5.77$&$\pi-3$&$106$&$1.674$&$37.6$\\
+&$408$&$1.797$&$10.9$&&$113$&$1.619$&$3.54$\\
+&$2378$&$1.798$&$20.4$&&$33102$&$1.594$&$1.15\cdot10^{22}$\\
+&$5741$&$1.798$&$28.0$&&$33215$&$1.801$&$27.7$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The norm of $C_n(\alpha)$ at $n=q_k$, and its maximum for $q_{k-1}<n\le q_k$.}\label{table}
+\end{table}
+
+We end with some questions.
+
+\begin{enumerate}
+\item What is the best constant $B$ in Theorem \ref{bounded}? The table suggests that it is not large. For quadratic irrational $\alpha$ the norms seem to converge along suitable subsequences of $k$.
+\item What are the limit points of the sequence of convergents of $K(\e(\alpha))$? By Theorem \ref{main} there are at least two. If $n$ is a multiple of $q_k$ that is large compared with $q_k$ and small compared with $q_{k+1}$, then one expects the convergents near $n$ to be close to the value that Schur found at $\e(p_k/q_k)$, or to $0$ or $\infty$ if $5\mid q_k$. This value depends only on $p_k$ and $q_k$ modulo $5$, up to a factor that tends to a constant. This suggests that for almost every $\alpha$ the sequence has at least twelve limit points, which correspond to the twelve cusps of $\Gamma(5)$.
+\item Does the method apply to other continued fractions of this kind, for example to those studied by Bowman and McLaughlin after \cite{BM}? The proof given here uses that the equation for $F$ is mapped to itself when $\alpha$ is replaced by $1/\alpha$, and that the reflection has the right sign.
+\end{enumerate}
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the author used Claude (Anthropic) in order to find and check the proofs, to carry out the numerical computations, to search the literature, and to write the text. After using this tool, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article.
+
+\begin{thebibliography}{99}
+\bibitem{BR} B. C. Berndt and \"O. Reb\'ak, \emph{The Rogers--Ramanujan continued fraction}, Communications of KRIMS \textbf{1} (2025), no.~2, 45--57, \href{https://arxiv.org/abs/2512.19952}{arXiv:2512.19952}.
+
+\bibitem{BF1} D. I. Borisov and A. A. Fedotov, \emph{On the spectrum of a non-self-adjoint quasiperiodic operator}, Dokl. Math. \textbf{104} (2021), no.~3, 326--331, \doi{10.1134/S1064562421060053}.
+
+\bibitem{BF2} D. I. Borisov and A. A. Fedotov, \emph{Monodromization and a $\mathcal{PT}$-symmetric nonself-adjoint quasi-periodic operator}, Russ. J. Math. Phys. \textbf{30} (2023), no.~3, 294--309, \doi{10.1134/S1061920823030032}.
+
+\bibitem{BF3} D. I. Borisov and A. A. Fedotov, \emph{On the point spectrum of a non-self-adjoint quasiperiodic operator}, Russ. J. Math. Phys. \textbf{31} (2024), no.~3, 389--406, \doi{10.1134/S106192082403004X}.
+
+\bibitem{BM} D. Bowman and J. Mc Laughlin, \emph{On the divergence of the Rogers--Ramanujan continued fraction on the unit circle}, Trans. Amer. Math. Soc. \textbf{356} (2004), no.~8, 3325--3347, \doi{10.1090/S0002-9947-03-03390-7}.
+
+\bibitem{BM2} D. Bowman and J. Mc Laughlin, \emph{On the divergence in the general sense of $q$-continued fraction on the unit circle}, Commun. Anal. Theory Contin. Fract. \textbf{11} (2003), 25--49, \href{https://arxiv.org/abs/1812.10873}{arXiv:1812.10873}.
+
+\bibitem{Buslaev} V. I. Buslaev, \emph{Convergence of the Rogers--Ramanujan continued fraction}, Sb. Math. \textbf{194} (2003), no.~6, 833--856, \doi{10.1070/SM2003v194n06ABEH000741}.
+
+\bibitem{CN} E.-A. Ciolan and R. A. Neiss, \emph{Convergence properties of the classical and generalized Rogers--Ramanujan continued fraction}, preprint, 2015, \href{https://arxiv.org/abs/1504.06482}{arXiv:1504.06482}.
+
+\bibitem{Faddeev} L. D. Faddeev, \emph{Discrete Heisenberg--Weyl group and modular group}, Lett. Math. Phys. \textbf{34} (1995), no.~3, 249--254, \doi{10.1007/BF01872779}.
+
+\bibitem{FKV} L. D. Faddeev, R. M. Kashaev and A. Yu. Volkov, \emph{Strongly coupled quantum discrete Liouville theory. I: Algebraic approach and duality}, Comm. Math. Phys. \textbf{219} (2001), no.~1, 199--219, \doi{10.1007/s002200100412}.
+
+\bibitem{Fedotov} A. A. Fedotov, \emph{On minimal entire solutions of the one-dimensional difference Schr\"odinger equation with the potential $v(z)=e^{-2\pi iz}$}, Zap. Nauchn. Sem. POMI \textbf{461} (2017), 279--297 (Russian); English transl., J. Math. Sci. (N.Y.) \textbf{238} (2019), no.~5, 750--761, \doi{10.1007/s10958-019-04272-3}.
+
+\bibitem{HW} G. H. Hardy and E. M. Wright, \emph{An introduction to the theory of numbers}, 6th ed., revised by D. R. Heath-Brown and J. H. Silverman, Oxford University Press, Oxford, 2008.
+
+\bibitem{HJ} R. A. Horn and C. R. Johnson, \emph{Matrix analysis}, 2nd ed., Cambridge University Press, Cambridge, 2013.
+
+\bibitem{Jacobsen} L. Jacobsen, \emph{General convergence of continued fractions}, Trans. Amer. Math. Soc. \textbf{294} (1986), no.~2, 477--485, \doi{10.1090/S0002-9947-1986-0825716-1}.
+
+\bibitem{LW} L. Lorentzen and H. Waadeland, \emph{Continued fractions. Vol.~1: Convergence theory}, 2nd ed., Atlantis Studies in Mathematics for Engineering and Science, vol.~1, Atlantis Press, Paris; World Scientific, Hackensack, NJ, 2008.
+
+\bibitem{Lubinsky} D. S. Lubinsky, \emph{Rogers--Ramanujan and the Baker--Gammel--Wills (Pad\'e) conjecture}, Ann. of Math. (2) \textbf{157} (2003), no.~3, 847--889, \doi{10.4007/annals.2003.157.847}.
+
+\bibitem{Rudin} W. Rudin, \emph{Real and complex analysis}, 3rd ed., McGraw-Hill, New York, 1987.
+
+\bibitem{Sarnak} P. Sarnak, \emph{Spectral behavior of quasi periodic potentials}, Comm. Math. Phys. \textbf{84} (1982), no.~3, 377--401, \doi{10.1007/BF01208483}.
+
+\bibitem{Schur} I. Schur, \emph{Ein Beitrag zur additiven Zahlentheorie und zur Theorie der Kettenbr\"uche}, S.-B. Preuss. Akad. Wiss. Phys.-Math. Kl. (1917), 302--321; reprinted in \emph{Gesammelte Abhandlungen}, vol.~II, Springer, Berlin, 1973, 117--136.
+\end{thebibliography}
+\end{document}
