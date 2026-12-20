@@ -39,4 +39,4 @@ Each takes about a minute or less. In our run the largest error reported by `ide
 
 ## Use of AI
 
-Claude (Anthropic) was used to find and check the proofs, to carry out the computations, to search the literature and to write the text. See the declaration at the end of the paper.
+AI tools (Claude, Anthropic) assisted in mathematical exploration, numerical computations, literature search and preparation of the text. The author has reviewed all of the content and takes full responsibility for it. See the declaration at the end of the paper.
