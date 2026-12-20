@@ -2,7 +2,7 @@
 
 Paper and verification scripts for
 
-> Anonymous, *The Rogers–Ramanujan continued fraction on the unit circle*, preprint, December 2026.
+> Sumit Kumar Jha, *The Rogers–Ramanujan continued fraction on the unit circle*, preprint, December 2026.
 
 Let K(q) = 1 + q/(1 + q²/(1 + q³/(1 + …))).
 
